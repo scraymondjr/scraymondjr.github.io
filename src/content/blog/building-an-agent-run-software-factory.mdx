@@ -1,0 +1,50 @@
+---
+title: Building an agent-run software factory
+description: What Rayray Corp is, how CompanyOS is supposed to run it, and where I stay in the loop. A draft, with no polished public demo yet.
+pubDate: 2026-11-28
+draft: true
+tags:
+  - rayray
+  - agents
+  - companyos
+---
+
+**DRAFT.** This describes work in progress. I am not claiming a finished platform, revenue, or customer counts.
+
+Rayray Corp is my holding company for a portfolio of small software products. The unusual part is how it is supposed to run: agents do the strategy and the execution, and I stay in the loop for direction and for anything that happens in the real world.
+
+The primary product is CompanyOS. Rayray Corp is instance one. CompanyOS is meant to be the operating system for the company — the queue, the routines, the reviews, the path from idea to launch — and later, the same system packaged for other operators. A module of that system is the product factory: idea, research, spec, build, review, launch, monitor.
+
+This matches how I think about AI more generally. Agents should own the digital work. Humans should be designed into the loop where intent, approval, and real-world action live — not bolted on afterwards. I wrote that framing down in [How I think about AI](/writing/how-i-think-about-ai).
+
+## The human in the loop, on purpose
+
+I am the president of the company. Agents can draft, build, route, and recommend. I handle steering, final say, and a short list of actions that always come to me: money, accounts, credentials, legal, and any contact with the outside world. Recurring work that still needs me is treated as a gap to close. Those real-world gates stay human.
+
+There is a kill switch. If I need the routines to stop, I can pause them.
+
+## How the factory is set up
+
+The holding company has a small set of named agents, each with a job:
+
+- **Dave**, a CEO agent: strategy, priorities, briefs, and whether to keep going or stop.
+- **Bill**, an engineering agent: code, infrastructure, tests, and the factory's build work. Bill can run on Claude Code or on Codex.
+- **Potts**, a chief-of-staff agent: routing, bookkeeping, reminders, and the daily brief.
+
+Work is supposed to flow through a queue in the repo, onto a branch, through checks, and into the main branch. Ordinary work can merge after checks. Sensitive work, or anything on a protected path, stops and asks me.
+
+The factory's intended stages are deliberately ordinary: scan ideas, pick one, write a brief, scaffold, build a first version, run a bounded validation, then operate. The rule I care about is simple. Build one example first, write down what actually happened, then reuse the steps. Until a first product has gone through that loop, the playbook is a draft, not a proven process.
+
+## The technical bet
+
+The default home for this work is the Cloudflare stack — Workers and Pages, with storage and scheduling on the same platform — because it is possible to start cheap and stay cheap until a product deserves to cost money. Agents talk to tools through MCP rather than through a one-off protocol. The products should be web-first.
+
+CompanyOS itself is meant to have a core you can run and a hosted web surface. I will not pretend a polished public version is already live. It isn't, not in the form I want people to see. Public demos and public repositories are the next step, and this site will link them when they exist.
+
+TODO: Link the first public repo and live demo here once they are published.
+
+## What I am not claiming
+
+This is early. Rayray Corp is still in an unofficial alpha. I have not turned it into a company that takes money, and I am not going to imply revenue or a finished platform. The interesting part, to me, is the shape of the system: agents on the digital side, humans at the gates, and a factory that is supposed to get more repeatable each time it ships something.
+
+If that sounds like the framing in the AI note, it is. I am trying to build as if that framing were true.
