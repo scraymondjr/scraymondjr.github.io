@@ -1,0 +1,14 @@
+---
+import { displayName, siteConfig } from "../site.config";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© {year} {displayName}</span>
+    <span class="footer-links">
+      <a href={siteConfig.githubUrl} rel="me">GitHub</a>
+      <a href="/rss.xml">RSS</a>
+    </span>
+  </div>
+</footer>

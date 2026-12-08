@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Projects"
+  description="Rayray Corp, an agent-run software factory on CompanyOS, plus upcoming public demos."
+>
+  <div class="page">
+    <p class="kicker">Projects</p>
+    <h1>What I'm building</h1>
+    <p class="lede">
+      Public demos and repos will land here as they ship. Until then, this is
+      the work in progress and a few reserved spots for what comes next.
+    </p>
+
+    <div class="project-grid">
+      <article class="card span-2">
+        <div class="card-meta"><span>Holding company</span></div>
+        <h3>Rayray Corp</h3>
+        <p>
+          An agent-run software factory on CompanyOS. Rayray Corp is a holding
+          company for a portfolio of small software products. Agents do the
+          digital work of strategy and execution — researching, briefing,
+          building, and operating — using Claude Code and Codex, MCP for
+          tools, and Cloudflare Workers as the default place things run. I
+          stay in the loop for direction and for real-world actions:
+          approvals, accounts, and anything that reaches outside the
+          company.
+        </p>
+        <p class="muted" style="margin-top: 0.8rem;">
+          CompanyOS is the operating system the factory runs on, and Rayray
+          Corp is instance one. A public version worth showing, with a live
+          demo and a public repo, is still ahead of this page.
+        </p>
+        <div class="project-links">
+          <a href="/writing/building-an-agent-run-software-factory">Essay (draft)</a>
+          <span class="todo">Add the public CompanyOS or factory repo and live demo links here once they exist.</span>
+        </div>
+      </article>
+
+      <article class="placeholder">
+        <div class="card-meta"><span class="badge">Upcoming</span></div>
+        <h3>Public demo 1</h3>
+        <p class="todo">Title and one-sentence description of the first public demo.</p>
+        <div class="project-links">
+          <span class="todo">Live demo URL</span>
+          <span class="todo">Public GitHub repo URL</span>
+        </div>
+      </article>
+
+      <article class="placeholder">
+        <div class="card-meta"><span class="badge">Upcoming</span></div>
+        <h3>Public demo 2</h3>
+        <p class="todo">Title and one-sentence description of the second public demo.</p>
+        <div class="project-links">
+          <span class="todo">Live demo URL</span>
+          <span class="todo">Public GitHub repo URL</span>
+        </div>
+      </article>
+
+      <article class="placeholder span-2">
+        <div class="card-meta"><span class="badge">Upcoming</span></div>
+        <h3>Public demo 3</h3>
+        <p class="todo">Optional third demo: title, one-sentence description, live URL, and repo URL.</p>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

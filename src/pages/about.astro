@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { displayName, siteConfig } from "../site.config";
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${displayName}, a software engineer in ${siteConfig.location}.`}
+>
+  <article class="narrow">
+    <p class="kicker">About</p>
+    <div class="about-head">
+      <div class="photo-slot">TODO: Add a portrait or photo here.</div>
+      <div>
+        <h1>{displayName}</h1>
+        <p class="lede" style="margin-bottom: 0;">
+          Software engineer in {siteConfig.location}.
+        </p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        I build software, and I spend a lot of time thinking about how agents
+        should do digital work while people stay responsible for intent,
+        judgment, and anything that happens in the physical world.
+      </p>
+      <p>
+        Right now that work is concentrated in Rayray Corp, an agent-run
+        software factory I operate on CompanyOS. The idea is to use Claude
+        Code, Codex, MCP, and Cloudflare Workers to go from idea to shipped
+        software in a repeatable way — with a human still at the gates that
+        matter.
+      </p>
+      <p class="todo">Add a short background paragraph here if you want more biography on this page.</p>
+    </div>
+
+    <h2>How I think about software and AI</h2>
+    <div class="prose">
+      <p>
+        One framing I keep coming back to: agents own the digital world;
+        humans are the bridge between the physical world and the digital one;
+        that bridge narrows as physical AI matures; and humans stay in the
+        factory loop for as long as they are the main producers, consumers,
+        and decision makers.
+      </p>
+      <p>
+        I started writing that down in <a href="/writing/how-i-think-about-ai">How I think about AI</a>.
+        It is a draft, and I expect to add more framings over time.
+      </p>
+    </div>
+
+    <h2>Other interests</h2>
+    <p class="todo">Add other interests you want on this site, outside of software and Rayray Corp.</p>
+
+    <div class="links-row">
+      <a href={siteConfig.githubUrl} rel="me">GitHub · {siteConfig.githubHandle}</a>
+    </div>
+    <p class="todo">Add any other public profiles you want linked. No email is published on this site on purpose.</p>
+  </article>
+</BaseLayout>

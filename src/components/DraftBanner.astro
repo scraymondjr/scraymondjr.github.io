@@ -1,0 +1,12 @@
+---
+interface Props {
+  extra?: string;
+}
+const { extra } = Astro.props;
+---
+
+<aside class="draft-banner" role="note">
+  <strong>Draft</strong>
+  This post is unfinished and not ready to share as a finished piece of writing. The ideas are real; the wording may still change.
+  {extra && <span set:html={" " + extra} />}
+</aside>
