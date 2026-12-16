@@ -1,0 +1,29 @@
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21 14.3A8.2 8.2 0 0 1 9.7 3 7.2 7.2 0 1 0 21 14.3z" />
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.2" />
+    <path stroke-linecap="round" d="M12 3v1.6M12 19.4V21M4.6 4.6l1.1 1.1M18.3 18.3l1.1 1.1M3 12h1.6M19.4 12H21M4.6 19.4l1.1-1.1M18.3 5.7l1.1-1.1" />
+  </svg>
+</button>
+
+<script>
+  function apply(theme: string) {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+    const button = document.querySelector("[data-theme-toggle]");
+    if (button) {
+      button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+  }
+
+  const current = document.documentElement.dataset.theme || "light";
+  apply(current);
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    apply(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+</script>

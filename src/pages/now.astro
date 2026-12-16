@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { displayName } from "../site.config";
+
+const updated = new Date("2026-11-28T12:00:00-08:00");
+const updatedLabel = updated.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "America/Los_Angeles",
+});
+---
+
+<BaseLayout
+  title="Now"
+  description={`What ${displayName} is doing now.`}
+>
+  <article class="narrow">
+    <p class="kicker">Now</p>
+    <h1>What I'm doing now</h1>
+    <p class="now-date">
+      Last updated{" "}
+      <time datetime={updated.toISOString()}>{updatedLabel}</time>
+      {" "}(Pacific Time).
+    </p>
+
+    <div class="prose">
+      <p>
+        This is a <a href="https://nownownow.com/about">/now page</a>: a snapshot
+        of current work, not a resume.
+      </p>
+      <ul>
+        <li>
+          Building Rayray Corp, an agent-run software factory on CompanyOS,
+          with Claude Code and Codex agents, MCP, and Cloudflare Workers.
+        </li>
+        <li>
+          Getting a few of those ideas into public demos and public repos, so
+          the work is visible on its own.
+        </li>
+        <li>
+          Writing down how I think about AI — starting with the idea that
+          agents own digital work and humans stay in the factory loop while
+          they are the main producers, consumers, and decision makers.
+        </li>
+      </ul>
+      <p class="todo">Add anything else that belongs on a current-now list (reading, side projects, life outside software) when you want it here.</p>
+    </div>
+  </article>
+</BaseLayout>

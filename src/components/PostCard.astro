@@ -1,0 +1,23 @@
+---
+import { formatPostDate } from "../lib/posts";
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  date: Date;
+  draft?: boolean;
+}
+
+const { href, title, description, date, draft = false } = Astro.props;
+const formatted = formatPostDate(date, "short");
+---
+
+<a class="card" href={href}>
+  <div class="card-meta">
+    <time datetime={date.toISOString()}>{formatted}</time>
+    {draft && <span class="badge">Draft</span>}
+  </div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+</a>

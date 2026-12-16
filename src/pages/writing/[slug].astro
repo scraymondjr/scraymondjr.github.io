@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DraftBanner from "../../components/DraftBanner.astro";
+import { formatPostDate, postPath, visiblePosts } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const { getCollection } = await import("astro:content");
+  const posts = await visiblePosts(getCollection);
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\.(md|mdx)$/, "") },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formatted = formatPostDate(post.data.pubDate, "long");
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  permalink={postPath(post.id)}
+  ogType="article"
+  noindex={post.data.draft}
+  publishedTime={post.data.pubDate}
+>
+  <article class="narrow">
+    <header class="post-header">
+      <div class="card-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatted}</time>
+        {post.data.draft && <span class="badge">Draft</span>}
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+    </header>
+    {post.data.draft && <DraftBanner />}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

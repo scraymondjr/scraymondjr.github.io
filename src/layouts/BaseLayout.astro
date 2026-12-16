@@ -1,0 +1,108 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { displayName, siteConfig, siteUrl } from "../site.config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  permalink?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  publishedTime?: Date;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  permalink,
+  ogType = "website",
+  noindex = false,
+  publishedTime,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${displayName}` : `${displayName} · ${siteConfig.tagline}`;
+const canonicalPath = permalink ?? (Astro.url.pathname.replace(/\/$/, "") || "/");
+const canonical = new URL(canonicalPath === "/" ? "/" : canonicalPath, siteUrl).href;
+const ogImage = new URL("/og.png", siteUrl).href;
+---
+
+<!doctype html>
+<html lang={siteConfig.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${displayName} · Writing`} href={new URL("/rss.xml", siteUrl).href} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    <meta name="author" content={displayName} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:site_name" content={displayName} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${displayName} — ${siteConfig.tagline}`} />
+    <meta property="og:locale" content="en_US" />
+    {publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=ibm-plex-sans:400,500,600,700|instrument-serif:400,400i"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: displayName,
+      url: siteUrl,
+      jobTitle: "Software engineer",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: siteConfig.location,
+      },
+      sameAs: [siteConfig.githubUrl],
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

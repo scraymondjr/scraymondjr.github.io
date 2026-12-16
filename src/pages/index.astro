@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { displayName, siteConfig } from "../site.config";
+import { postPath, visiblePosts } from "../lib/posts";
+
+const posts = (await visiblePosts(getCollection)).slice(0, 3);
+---
+
+<BaseLayout>
+  <div class="page">
+    <section class="home-hero">
+      <p class="kicker">{siteConfig.location}</p>
+      <h1>{displayName}</h1>
+      <p class="lede">
+        I'm a software engineer in San Diego. I build Rayray Corp, an agent-run
+        software factory on CompanyOS, and I write about how I think about
+        software, AI, and the work of keeping humans in the loop.
+      </p>
+      <div class="links-row">
+        <a href="/writing">Writing</a>
+        <a href="/projects">Projects</a>
+        <a href="/about">About</a>
+        <a href={siteConfig.githubUrl} rel="me">GitHub</a>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section aria-labelledby="recent-writing">
+        <div class="section-title">
+          <h2 id="recent-writing">Recent writing</h2>
+          <a href="/writing">All posts</a>
+        </div>
+        <div class="card-list">
+          {posts.length === 0 && (
+            <p class="empty-state">Posts coming soon.</p>
+          )}
+          {posts.map((post) => (
+            <PostCard
+              href={postPath(post.id)}
+              title={post.data.title}
+              description={post.data.description}
+              date={post.data.pubDate}
+              draft={post.data.draft}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="featured-projects">
+        <div class="section-title">
+          <h2 id="featured-projects">Featured projects</h2>
+          <a href="/projects">All projects</a>
+        </div>
+        <div class="card-list">
+          <a class="card" href="/projects">
+            <div class="card-meta"><span>Rayray Corp</span></div>
+            <h3>An agent-run software factory</h3>
+            <p>
+              A holding company for small software products, operated on
+              CompanyOS, with Claude Code and Codex agents, MCP, and
+              Cloudflare Workers. Public demos are on the way.
+            </p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

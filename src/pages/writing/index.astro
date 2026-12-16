@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { postPath, visiblePosts } from "../../lib/posts";
+
+const posts = await visiblePosts(getCollection);
+---
+
+<BaseLayout
+  title="Writing"
+  description="Notes on software, AI, and building an agent-run software factory."
+>
+  <div class="page">
+    <p class="kicker">Writing</p>
+    <h1>Writing</h1>
+    {posts.length > 0 && (
+      <p class="lede">
+        Drafts are marked as drafts. Nothing here is a finished public essay
+        until that label comes off.
+      </p>
+    )}
+    <div class="card-list">
+      {posts.length === 0 && (
+        <p class="empty-state">Posts coming soon.</p>
+      )}
+      {posts.map((post) => (
+        <PostCard
+          href={postPath(post.id)}
+          title={post.data.title}
+          description={post.data.description}
+          date={post.data.pubDate}
+          draft={post.data.draft}
+        />
+      ))}
+    </div>
+  </div>
+</BaseLayout>
